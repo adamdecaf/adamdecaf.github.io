@@ -6,7 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
       a { color: #0000ee; }
-      .legendbox { display: inline-block; height: 10px; width: 20px; border: 1px solid #000; }
+      .wx-map {
+        text-align: center;
+        margin: 2rem 0;
+      }
+      .wx-map h2 {
+        font-size: 1.15rem;
+        margin-bottom: 0.6rem;
+        color: #001f3f;
+      }
+      .wx-map img {
+        max-width: 100%;
+        height: auto;
+        vertical-align: middle;
+      }
+      .wx-map .caption {
+        margin-top: 0.4rem;
+        font-size: 0.9rem;
+        color: #555;
+      }
+      .links-table {
+        width: 100%;
+      }
+      .links-table td {
+        vertical-align: top;
+      }
     </style>
   </head>
   <body>
@@ -25,99 +49,122 @@
 
     <main>
       <h1>Where</h1>
-    <table cellpadding="10">
+    <table class="links-table" cellpadding="10">
       <tr>
-        <td valign="top">
-          <label for="Weather-links">Weather Links</label>
+        <td>
+          <label for="weather-links">Weather Links</label>
           <ul id="weather-links">
-            <li><a href="http://www.weather.gov">weather.gov</a></li>
-            <li><a href="http://pcso77.net/">psco77.net</a></li>
+            <li><a href="https://www.weather.gov">weather.gov</a></li>
+            <li><a href="https://digital.weather.gov">NWS Graphical Forecasts</a></li>
+            <li><a href="https://radar.weather.gov">NWS Radar</a></li>
+            <li><a href="https://water.noaa.gov">National Water Prediction</a></li>
+            <li><a href="https://www.pollen.com/map">National Allergy Map</a></li>
+            <li><a href="https://www.airnow.gov/national-maps/">AirNow AQI Maps</a></li>
             <li><a href="https://nasstatus.faa.gov/">National Airspace System Status</a></li>
           </ul>
         </td>
-        <td valign="top">
+        <td>
           <span>Reports</span>
           <ul>
-            <li><a href="http://hisz.rsoe.hu/alertmap/index2.php" target="_blank">Worldwide Alert Map</a> (<a href="http://hisz.rsoe.hu/alertmap/index2.php?area=usa">USA</a>)</li>
-            <li><a href="https://www.crimereports.com/home/#!/dashboard" target="_blank">Crime Reports</a></li>
+            <li><a href="https://rsoe-edis.org/eventMap" target="_blank" rel="noopener">Worldwide Alert Map</a></li>
+            <li><a href="https://www.crimereports.com/home/#!/dashboard" target="_blank" rel="noopener">Crime Reports</a></li>
+            <li><a href="https://www.nifc.gov/fire-information/maps" target="_blank" rel="noopener">NIFC Fire Maps</a></li>
           </ul>
         </td>
-        <td vlaign="top">
+        <td>
           <span>Links</span>
           <ul>
-            <li><a href="https://apod.nasa.gov/apod/astropix.html" target="_blank">Astronomy Picture of the Day</a></li>
+            <li><a href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener">Astronomy Picture of the Day</a></li>
             <li><a href="javascript:void(0)" onclick="water();">Find Glacier Water</a></li>
           </ul>
         </td>
       </tr>
     </table>
 
-    <br />
-
-    <div style="text-align:center">
-      <a href="https://radar.weather.gov/region/conus/standard" target="_blank">
-        <img src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" width="900" height="588" />
+    <div class="wx-map">
+      <h2>Continental US Radar</h2>
+      <a href="https://radar.weather.gov/region/conus/standard" target="_blank" rel="noopener">
+        <img src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" width="900" height="588" alt="NWS continental US radar loop" />
       </a>
     </div>
 
-    <div style="text-align:center;">
-      <img src="https://s.w-x.co/staticmaps/acttemp_1280x720.jpg" />
-    </div>
-
-    <div style="text-align:center">
-      <img src="http://forecast.weather.gov/wwamap/png/US.png" /><br />
-      <img src="http://pcso77.net/ledgend.png" />
-    </div>
-
-    <div style="text-align:center;">
-      <img src="https://s.w-x.co/staticmaps/WEB_AM_Fronts_1280x720.jpg" />
-    </div>
-
-    <div style="text-align:center;">
-      <img src="https://s.w-x.co/staticmaps/WEB_48hour_rain_snow_1280x720.jpg" />
-    </div>
-
-    <div style="text-align:center;">
-      <a name="pollen"></a>
-      <a href="http://www.cnn.com/WEATHER/allergy/index.html" target="_blank">
-        <img src="http://i.cnn.net/cnn/.element/img/1.0/weather/accu/overall.png" />
+    <div class="wx-map">
+      <h2>GOES-East GeoColor Satellite</h2>
+      <a href="https://www.star.nesdis.noaa.gov/goes/conus.php?sat=G19" target="_blank" rel="noopener">
+        <img src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/GEOCOLOR/1250x750.jpg" width="1250" height="750" alt="GOES-East CONUS GeoColor satellite image" />
       </a>
     </div>
 
-    <div style="text-align:center">
-      <!-- Red Flag Warnings and Watches -->
-      <a href="https://fsapps.nwcg.gov/" target="_blank">
-        <img src="https://fsapps.nwcg.gov/data/last12/fire_wx_map.png" />
-      </a><br />
-      <img src="https://fsapps.nwcg.gov/afm/data/last12/images/us_fwz_status_legend.png" />
+    <div class="wx-map">
+      <h2>Current Temperatures</h2>
+      <img src="https://s.w-x.co/staticmaps/acttemp_1280x720.jpg" width="1280" height="720" alt="Current US temperatures" />
     </div>
 
-    <div style="text-align:center">
-      <!-- Current Large Fire Incidents -->
-      <a id="nfs-lf-fire-a" target="_blank">
-        <img id="nfs-lf-fire-img" />
+    <div class="wx-map">
+      <h2>Watches, Warnings, and Advisories</h2>
+      <a href="https://www.weather.gov" target="_blank" rel="noopener">
+        <img src="https://www.weather.gov/wwamap/png/US.png" width="800" height="500" alt="NWS national watches, warnings, and advisories" />
+      </a>
+      <p class="caption"><a href="https://www.weather.gov/help-map" target="_blank" rel="noopener">Hazard color legend</a></p>
+    </div>
+
+    <div class="wx-map">
+      <h2>National Forecast Chart</h2>
+      <a href="https://www.weather.gov/forecastmaps/" target="_blank" rel="noopener">
+        <img src="https://www.wpc.ncep.noaa.gov/noaa/noaa.gif" alt="WPC national forecast chart" />
       </a>
     </div>
 
-    <div style="text-align: center;">
-      <strong>Today's Flood Conditions -- USGS WaterWatch</strong><br />
-      <a href="https://waterwatch.usgs.gov/new/index.php?id=ww_flood" target="_blank">
-        <img src="https://waterwatch.usgs.gov/images/flood/us/floodb.gif" />
-      </a>
-      <br />
-      <div>
-	<span class="legendbox" style="background-color:#231F20"></span> River Above Flood Stage |
-	<span class="legendbox" style="background-color:#0000FF"></span> 99th Percentile |
-	<span class="legendbox" style="background-color:#37A49A"></span> 95-98 Percentile
-      </div>
+    <div class="wx-map">
+      <h2>Surface Fronts</h2>
+      <img src="https://s.w-x.co/staticmaps/WEB_AM_Fronts_1280x720.jpg" width="1280" height="720" alt="Current surface fronts" />
+    </div>
 
-      <!--
-      <ul style="list-style-type:none; text-align: left;">
-	<li style="border: 1px solid black;"><div class="legendbox" style="background-color:#231F20"></div> River Above Flood Stage</li>
-	<li><div class="legendbox" style="background-color:#0000FF"></div> 99th Percentile</li>
-	<li><div class="legendbox" style="background-color:#37A49A"></div> 95-98 Percentile</li>
-      </ul>
-      -->
+    <div class="wx-map">
+      <h2>High-Resolution Surface Analysis</h2>
+      <a href="https://www.wpc.ncep.noaa.gov/html/sfc2.shtml" target="_blank" rel="noopener">
+        <img src="https://www.wpc.ncep.noaa.gov/sfc/lrgnamsfcwbg.gif" alt="WPC high-resolution surface analysis" />
+      </a>
+    </div>
+
+    <div class="wx-map">
+      <h2>48-Hour Rain and Snow</h2>
+      <img src="https://s.w-x.co/staticmaps/WEB_48hour_rain_snow_1280x720.jpg" width="1280" height="720" alt="48-hour rain and snow forecast" />
+    </div>
+
+    <div class="wx-map" id="pollen">
+      <h2>Pollen and Allergies</h2>
+      <p class="caption">
+        <a href="https://www.pollen.com/map" target="_blank" rel="noopener">National allergy map on pollen.com</a>
+      </p>
+    </div>
+
+    <div class="wx-map">
+      <h2>Day 1 Fire Weather Outlook</h2>
+      <a href="https://www.spc.noaa.gov/products/fire_wx/fwdy1.html" target="_blank" rel="noopener">
+        <img src="https://www.spc.noaa.gov/products/fire_wx/day1otlk_fire.png" alt="SPC Day 1 fire weather outlook" />
+      </a>
+    </div>
+
+    <div class="wx-map">
+      <h2>US Drought Monitor</h2>
+      <a href="https://droughtmonitor.unl.edu/" target="_blank" rel="noopener">
+        <img src="https://droughtmonitor.unl.edu/data/png/current/current_usdm.png" alt="Current US Drought Monitor map" />
+      </a>
+    </div>
+
+    <div class="wx-map">
+      <h2>24-Hour Snowfall</h2>
+      <a id="snowfall-a" href="https://www.nohrsc.noaa.gov/snowfall/" target="_blank" rel="noopener">
+        <img id="snowfall-img" alt="NOHRSC 24-hour snowfall analysis" />
+      </a>
+    </div>
+
+    <div class="wx-map">
+      <h2>Significant River Flood Outlook</h2>
+      <a href="https://www.wpc.ncep.noaa.gov/nationalfloodoutlook/" target="_blank" rel="noopener">
+        <img src="https://www.wpc.ncep.noaa.gov/nationalfloodoutlook/finalfop.png" alt="WPC significant river flood outlook" />
+      </a>
     </div>
 
     <script src="index-script.js"></script>

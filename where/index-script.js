@@ -1,44 +1,41 @@
 // /where script.js
 
-// Add National Forest Service maps
-
-// Format: 201727
-function getNFSShortDateYesterday() {
-  var dt = new Date();
-  var year = 1900 + dt.getYear()
-  var day = dt.getDate() - 1
-  return year.toString() + day.toString();
-}
-// console.log(getNFSShortDateYesterday());
-
-// From https://stackoverflow.com/questions/23593052/format-javascript-date-to-yyyy-mm-dd
-function getYYYYMMDD() {
-  var d = new Date();
-  var month = '' + (d.getMonth() + 1);
-  var day = '' + d.getDate();
-  var year = d.getFullYear();
-
-  if (month.length < 2) month = '0' + month;
-  if (day.length < 2) day = '0' + day;
-
-  return [year, month, day].join('-');
-}
-// console.log(getYYYYMMDD());
-
-// Set NFS image links
-function nfsSet(id, url_tpl, when) {
-  var elm = document.querySelector("#" + id);
-  elm.dataset.when = parseInt(when, "10");
-  elm.src = url_tpl.replace(/%d/g, when);
-
-  // tood: store and parse year, month, and day on elements
-  // elm.onerror = function(event) {
-  //   console.log(event);
-  //   var when = elm.dataset.when
-  //   elm.dataset.when = when - 1;
-  // };
+function pad2(n) {
+  return (n < 10 ? '0' : '') + n;
 }
 
-// Large Fire Incidents
-nfsSet("nfs-lf-fire-img", "https://fsapps.nwcg.gov/data/lg_fire/lg_fire_nifc_" + getYYYYMMDD() + ".png");
-document.querySelector("#nfs-lf-fire-a").href = "https://fsapps.nwcg.gov/data/lg_fire/lg_fire_nifc_" + getYYYYMMDD() + "_browse.png";
+function utcParts(date) {
+  return {
+    y: date.getUTCFullYear(),
+    m: pad2(date.getUTCMonth() + 1),
+    d: pad2(date.getUTCDate()),
+    h: pad2(date.getUTCHours())
+  };
+}
+
+// NOHRSC 24-hour snowfall analysis is published at 00Z and 12Z.
+function setSnowfall() {
+  var img = document.querySelector('#snowfall-img');
+  if (!img) return;
+
+  var now = new Date();
+  var hour = now.getUTCHours() >= 12 ? 12 : 0;
+  var cycle = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour));
+  var attempts = 0;
+
+  function load() {
+    var t = utcParts(cycle);
+    img.src = 'https://www.nohrsc.noaa.gov/snowfall/data/' + t.y + t.m + '/sfav2_CONUS_24h_' + t.y + t.m + t.d + t.h + '.png';
+  }
+
+  img.onerror = function() {
+    attempts += 1;
+    if (attempts > 6) return;
+    cycle = new Date(cycle.getTime() - 12 * 60 * 60 * 1000);
+    load();
+  };
+
+  load();
+}
+
+setSnowfall();
